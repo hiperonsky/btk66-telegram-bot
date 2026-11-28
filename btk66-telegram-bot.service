@@ -1,0 +1,17 @@
+[Unit]
+Description=BTK66 Telegram bot
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/btk66-telegram-bot.env
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/btk66-telegram-bot
+EnvironmentFile=/etc/btk66-telegram-bot.env
+ExecStart=/usr/bin/python3 /opt/btk66-telegram-bot/bot.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
