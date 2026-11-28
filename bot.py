@@ -7,7 +7,7 @@ import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-BTK = "https://www.btk66.ru/api/v2/client/search/"
+from btk_browser import search
 ARTICLE = re.compile(r"[A-ZА-Я0-9][A-ZА-Я0-9 ._/-]{0,63}")
 CHOICE_TTL = 900
 
@@ -23,20 +23,16 @@ def request_json(url, payload=None, timeout=15):
         return json.load(response)
 
 
-def search(article, brand=None):
-    params = dict(article=article, withAnalogs=0, noSession=1, step=1)
-    if brand is not None:
-        params.update(step=2, brand=brand)
-    return request_json(BTK + "?" + urlencode(params))["data"]
-
-
 def format_offers(article, brand, data):
     lines = [f"{brand} · {article}"]
     for title, label in (
         ("минимальная цена", "Минимальная цена"),
         ("быстрая доставка", "Самая быстрая доставка"),
     ):
-        offer = next((o for o in data["bestOffers"] if o.get("title") == title), None)
+        offer = next((o for o in data["bestOffers"] if o.get("title") == title
+                      and str(o.get("brand", "")).upper() == brand.upper()
+                      and str(o.get("article", "")).upper() == article.upper()
+                      and not o.get("isAnalog")), None)
         if offer is None:
             continue
         low, high = offer["term"], offer["termMax"]
