@@ -21,3 +21,8 @@ docker run -d --name btk66-chromium --restart unless-stopped \
 ```
 
 WebDriver должен оставаться доступным только локально. Для каждого поиска бот открывает отдельный гостевой сеанс.
+
+
+## Контекст для новой сессии
+
+[Правила](AGENTS.md) · [Состояние](docs/STATUS.md) · [Задачи](docs/TASKS.md) · [Доступ](docs/ACCESS.md) · [Журнал](CHANGELOG.md)
